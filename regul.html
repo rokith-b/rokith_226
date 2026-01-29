@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glass Login Page</title>
+
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url('https://th-i.thgim.com/public/entertainment/movies/fzbxbv/article70256505.ece/alternates/LANDSCAPE_1200/Thalapathy.jpg')
+    no-repeat center/cover;
+    font-family: Brush Script MT,cursive
+}
+
+.box{
+    backdrop-filter: blur(-20px);
+    background: rgba(255, 255, 255, 0.1); /* more transparent */
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    color: rgba(221, 18, 18, 0.299);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0);
+}
+
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#00ff5e66;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00ccaa;
+}
+
+#m{
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Welcome</h2>
+    <h3>Login</h3>
+
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <p id="m"></p>
+</div>
+
+<script>
+function login(){
+    let u = document.getElementById("u").value;
+    let p = document.getElementById("p").value;
+    let m = document.getElementById("m");
+
+    if(u === "admin" && p === "1234"){
+        m.style.color = "lightgreen";
+        m.innerHTML = "✅ Logged In Successfully";
+    } else {
+        m.style.color = "red";
+        m.innerHTML = "❌ Invalid Username or Password";
+    }
+}
+</script>
+
+</body>
+</html>
